@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#041c59">
 <title>Philia Sophia · Wrapped 2026</title>
 <link rel="canonical" href="https://wrapped.javierforero.co/2026/">
+<link rel="alternate" hreflang="es" href="https://wrapped.javierforero.co/2026/">
+<link rel="alternate" hreflang="en" href="https://wrapped.javierforero.co/2026/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://wrapped.javierforero.co/2026/">
 <meta name="description" content="Philia Sophia · Wrapped 2026 de Javier Forero: 20 artículos sobre IA, datos y decisiones, cerca de 1.500 personas formadas, 10 dashboards y el mapa del blog.">
 <meta name="author" content="Javier Forero">
 <meta property="og:type" content="website">
@@ -16,6 +19,7 @@
 <meta property="og:image" content="https://wrapped.javierforero.co/2026/og-2026.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Philia Sophia · Wrapped 2026">
 <meta name="twitter:description" content="20 artículos, cerca de 1.500 personas formadas, 10 dashboards y el mapa del blog.">
@@ -567,12 +571,13 @@ function applyTheme(th){
  themeToggle.textContent=th==='dark'?'☀️':'🌙';
  themeToggle.setAttribute('aria-pressed',String(th==='dark'));
 }
-langToggle.addEventListener('click',()=>{const nl=lang==='es'?'en':'es';safeStore.set('jf-lang',nl);applyI18n(nl);});
+langToggle.addEventListener('click',()=>{const nl=lang==='es'?'en':'es';safeStore.set('jf-lang',nl);applyI18n(nl);try{const u=new URL(location.href);if(nl==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);}catch(e){}});
 themeToggle.addEventListener('click',()=>{const nt=document.documentElement.dataset.theme==='dark'?'light':'dark';safeStore.set('jf-theme',nt);applyTheme(nt);});
 const sys=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 const initTheme=safeStore.get('jf-theme')||document.documentElement.dataset.theme||sys;
 applyTheme(initTheme==='dark'?'dark':'light');
-applyI18n(safeStore.get('jf-lang')||'es');
+const urlLang=(()=>{try{const v=new URLSearchParams(location.search).get('lang');return v==='en'||v==='es'?v:null;}catch(e){return null;}})();
+applyI18n(urlLang||safeStore.get('jf-lang')||'es');
 setPlay(playing);
 raf=requestAnimationFrame(tick);
 }
